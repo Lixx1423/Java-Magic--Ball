@@ -1,18 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>8-ball</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1010">
+  <meta name="description" content="An interactive classroom Magic Eight Ball, redesigned for the web with a deep aqua and black aesthetic.">
+  <title>Magic Eight Ball | NOCTBYTE Originals</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-    <h1>Ask me Anything</h1>
-    <input type="text" id='userQuestion'>
-    <h2 id="questionPrint"></h2>
-    <h3 id="answerPrint"></h3>
-    <input type="button" value="Submit" id='submitInput' onclick="ball()">
+  <header class="masthead">
+    <a class="wordmark" href="#main" aria-label="NOCTBYTE Originals, Magic Eight Ball">
+      <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>NOCTBYTE<span class="brand-slash"> / </span><span class="brand-sub">ORIGINALS</span></span>
+    </a>
+    <span class="archive-tag"><span aria-hidden="true"></span>CLASSROOM ARCHIVE · 2021</span>
+  </header>
 
-    <script src="script.js"></script>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div class="intro-copy">
+        <p class="kicker">A LITTLE CHANCE. A LITTLE CURIOSITY.</p>
+        <h1 id="title">Magic Eight<br class="desktop-break"> Ball<span class="period">.</span></h1>
+        <p class="lede">Ask a question. Give it a shake. Discover one of eleven playful answers in this classic fortune-telling toy, reimagined for the web.</p>
+      </div>
+      <div class="edition" aria-label="Project details">
+        <span>01 / WEB EXPERIMENT</span>
+        <span>VANILLA JS · CSS</span>
+      </div>
+    </section>
+
+    <section class="game" aria-labelledby="play-heading">
+      <div class="stage">
+        <div class="stage-top"><span class="stage-dot"></span><span>THE ORACLE</span><span class="stage-number">N° 008</span></div>
+        <div class="ball-shell">
+          <div class="orbital-ring" aria-hidden="true"></div>
+          <div class="ball" id="ball" aria-hidden="true">
+            <div class="ball-window">
+              <div class="ball-glass"></div>
+              <span id="ball-symbol">8</span>
+            </div>
+          </div>
+          <div class="ball-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="stage-foot"><span>01—11</span><span id="stage-status">WAITING FOR YOUR QUESTION</span></div>
+      </div>
+
+      <div class="console">
+        <div class="console-heading">
+          <span class="section-index">YOUR TURN</span>
+          <h2 id="play-heading">What’s on your mind?</h2>
+          <p>Try a yes-or-no question and let chance decide the reply.</p>
+        </div>
+
+        <form id="question-form" novalidate>
+          <label for="userQuestion">Your question</label>
+          <input id="userQuestion" name="question" type="text" maxlength="180" placeholder="Will today bring something good?" autocomplete="off" aria-describedby="question-hint question-error" required>
+          <p class="input-hint" id="question-hint">No question is stored or sent anywhere.</p>
+          <p id="question-error" class="error" role="alert" hidden></p>
+          <div class="actions">
+            <button class="primary" id="submitInput" type="submit"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z" fill="currentColor"/></svg>Shake the ball</button>
+            <button class="secondary" id="resetInput" type="button">Reset</button>
+          </div>
+        </form>
+
+        <div class="answer-card" id="answer-card" data-tone="idle" role="status" aria-live="polite" aria-atomic="true">
+          <div class="answer-label"><span class="answer-dot" aria-hidden="true"></span><span>THE ANSWER</span><span id="answer-category">STANDBY</span></div>
+          <p id="questionPrint" class="question-echo" hidden></p>
+          <h3 id="answerPrint">Ready when you are.</h3>
+          <p id="answer-hint" class="answer-hint">Your answer will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-note"><span class="note-icon" aria-hidden="true">i</span><p>Just for fun. Every reply is chosen at random, not a prediction or advice.</p></div>
+  </main>
+
+  <footer class="footer">
+    <span>Original high-school JavaScript exercise by Charles Kohn · 2021</span>
+    <span>Refreshed December 2026 <span class="footer-divider">/</span> Built without dependencies.</span>
+  </footer>
 </body>
 </html>
