@@ -1,7 +1,7 @@
 function ball() {
     let randomNumber = Math.floor(Math.random() * 11);
     var input = document.getElementById('userQuestion').value;
-    document.getElementById('questionPrint').innerHTML = ('Your question was: ' + input + '?');
+    document.getElementById('questionPrint').textContent = ('Your question was: ' + input + '?');
     console.log(randomNumber);
     switch(randomNumber){
     case 0:
@@ -50,3 +50,4 @@ function ball() {
     break;
     }
     }
+
